@@ -134,7 +134,7 @@
 
   .feature {
     background: var(--panel);
-    border: 1px solid var(--line); border-radius: var(--radius-lg);
+    border: 1px solid var(--line-strong); border-radius: var(--radius-lg);
     padding: 26px;
   }
   .feature .feature-mark {
@@ -190,12 +190,12 @@
 
   /* ── terminal card ── */
   .term {
-    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg);
+    background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius-lg);
     overflow: hidden; font-family: var(--f-mono);
   }
   .term-bar {
     display: flex; align-items: center; gap: 10px; padding: 11px 16px;
-    background: var(--bg2); border-bottom: 1px solid var(--line2);
+    background: var(--bg2); border-bottom: 1px solid var(--line);
   }
   .term-dots { display: inline-flex; gap: 6px; }
   .term-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); display: block; }
@@ -210,11 +210,11 @@
   @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
 
   .profile-card {
-    margin-top: 16px; background: var(--bg2); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 20px 22px;
+    margin-top: 16px; background: var(--bg2); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); padding: 20px 22px;
   }
   .profile-card-top { display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: 11px; color: var(--faint); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 10px; }
   .profile-card-title { font-family: var(--f-head); font-weight: 600; font-size: 20px; color: var(--ink-bright); margin: 0 0 14px; }
-  .profile-row { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-top: 1px solid var(--line2); font-size: 13.5px; }
+  .profile-row { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
   .profile-row:first-of-type { border-top: 0; }
   .profile-row .k { color: var(--faint); font-family: var(--f-mono); font-size: 12px; }
   .profile-row .v { color: var(--ink); text-align: right; max-width: 60%; }
@@ -235,6 +235,27 @@
     .timeline-detail { grid-column: 2; order: 2; justify-self: end; }
     .timeline-name { grid-column: 1 / -1; order: 3; }
   }
+
+  /* ── org detail cards under 연혁 ── */
+  .org-card { background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); padding: 26px; display: flex; flex-direction: column; }
+  .org-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--gap-sm); flex-wrap: wrap; }
+  .org-head h3 { margin: 0; color: var(--ink-bright); }
+  .org-period { font-family: var(--f-mono); font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+  .org-stack { display: flex; flex-direction: column; gap: var(--gap-md); }
+  .org-block { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 112px 1fr; gap: var(--gap-md); align-items: start; }
+  @media (max-width: 640px) { .org-block { grid-template-columns: 1fr; gap: 0; } }
+  .org-label { display: block; margin-bottom: 8px; padding-top: 2px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; color: var(--muted); }
+  .org-block p { margin: 0; color: var(--ink); font-size: 14.5px; }
+  .org-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; color: var(--ink); font-size: 14.5px; }
+  .org-list li::marker { color: var(--muted); }
+  .org-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .org-link {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px;
+    border: 1px solid var(--line-strong); border-radius: 999px; background: rgba(255,255,255,.04);
+    font-size: 13px; color: var(--ink); transition: background .15s ease, border-color .15s ease;
+  }
+  .org-link::after { content: '→'; margin-left: 6px; color: var(--muted); }
+  .org-link:hover { background: rgba(255,255,255,.1); border-color: var(--cy); color: var(--ink-bright); }
 
   /* ── placeholder blocks (no verified data yet) ── */
   .placeholder-card {
@@ -392,6 +413,60 @@
             <span></span>
           </div>
         </div>
+        <div class="org-stack" data-od-id="org-details">
+          <article class="org-card" data-od-id="org-kca">
+            <div class="org-head">
+              <h3>KCA ICT연구소</h3>
+              <span class="org-period">2024.08 – 2026.03</span>
+            </div>
+            <div class="org-block">
+              <span class="org-label">주요 업무</span>
+              <p>공공·사내 과제용 AI 모델 개발 — 문서 OCR, LLM 파인튜닝·RAG, 시계열 이상탐지, 의료 그래프 영역 추출</p>
+            </div>
+            <div class="org-block">
+              <span class="org-label">성과</span>
+              <ul class="org-list">
+                <li>사내 OCR을 3단계 파이프라인에서 LoRA 파인튜닝 VL 모델로 교체해 속도·정확도 모두 1세대 모델보다 향상</li>
+                <li>국립환경과학원 실시간 수질정보시스템용 이상탐지 파이프라인 설계 (결측치 보간 → 이상탐지 → LLM 자동 보고)</li>
+              </ul>
+            </div>
+            <div class="org-block">
+              <span class="org-label">관련 프로젝트</span>
+              <div class="org-links">
+                <a class="org-link" href="meister1378-ai-portfolio.html#project-hemato" data-od-id="org-kca-link-hemato">혈동태 영역 추출</a>
+                <a class="org-link" href="meister1378-ai-portfolio.html#project-dpo" data-od-id="org-kca-link-dpo">DPO 기반 LLM 강화학습</a>
+                <a class="org-link" href="meister1378-ai-portfolio.html#project-ocr" data-od-id="org-kca-link-ocr">OCR 모델 세대 교체</a>
+                <a class="org-link" href="meister1378-ai-portfolio.html#project-water" data-od-id="org-kca-link-water">수질 이상탐지</a>
+              </div>
+            </div>
+          </article>
+          <article class="org-card" data-od-id="org-kiot">
+            <div class="org-head">
+              <h3>KIOT 기업부설연구소</h3>
+              <span class="org-period">2026.03 – 2027.08</span>
+            </div>
+            <div class="org-block">
+              <span class="org-label">주요 업무</span>
+              <p>엣지 디바이스용 영상 AI 모델 개발·최적화 — 군중 계수·밀도 분석, 슬러지 영상 분석</p>
+            </div>
+            <div class="org-block">
+              <span class="org-label">성과</span>
+              <ul class="org-list">
+                <li>Edge Device 기반 실시간 통행량/군중계수 모델 파이프라인 개발</li>
+                <li>Depth Estimation 기반 공간 기하 정보를 활용한 독자적인 Multi-task 딥러닝 아키텍처 설계 및 구현</li>
+                <li>슬러지 영상의 공간적 질감 특성 정량화를 통한 플록 형태 분석 및 응집 상태 평가 모델 개발</li>
+              </ul>
+            </div>
+            <div class="org-block">
+              <span class="org-label">관련 프로젝트</span>
+              <div class="org-links">
+                <a class="org-link" href="meister1378-ai-portfolio.html#project-codenet" data-od-id="org-kiot-link-codenet">군중 위치·밀도 분석</a>
+                <a class="org-link" href="meister1378-ai-portfolio.html#project-npu" data-od-id="org-kiot-link-npu">GPU→NPU 이식</a>
+                <a class="org-link" href="meister1378-ai-portfolio.html#project-sludge" data-od-id="org-kiot-link-sludge">슬러지 응집 판정</a>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -425,6 +500,11 @@
             <h3>블랙박스 영상 사고 분석 모델</h3>
             <p>영상 한 편에서 재촬영 여부, 충돌·회피 동작, 조향·가속·감속까지 서로 다른 모델로 순차 분석합니다.</p>
             <a class="feature-link" href="meister1378-ai-portfolio.html#project-caraccident">페이지 이동 →</a>
+          </div>
+          <div class="feature" data-od-id="feature-sludge">
+            <h3>슬러지 모니터링</h3>
+            <p>정수장 농축기(시크너)의 슬러지 표면 영상에서 자기지도 사전학습 특징과 질감 지표로 응집 상태를 2단계로 판정하고, Odroid NPU에서 실시간으로 돌려 응집제 투입량 제어와 연결했습니다.</p>
+            <a class="feature-link" href="meister1378-ai-portfolio.html#project-sludge">페이지 이동 →</a>
           </div>
         </div>
       </div>
